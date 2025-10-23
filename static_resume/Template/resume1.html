@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Resume</title>
+    <link rel="stylesheet" href="{%static 'resume1.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="d-flex justify-content-center align-items-center border m-auto">
+    <div class="border col-4 bg-secondary  p-2">
+        <img src="{% static 'img/download.jpeg'%}" alt="#">
+        <div class="about p-2">
+            <h3>About me</h3>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit, labore fugiat. In sequi dolor excepturi quaerat illo deleniti consectetur ducimus animi eius laboriosam laudantium corporis ex hic delectus, ullam sint!</p>
+        </div>
+        <hr>
+        <h3>Links</h3>
+        <h6>Linkedin : <a href="a">{{linkedin}}</a></h6>
+        <hr>
+        <h3>Adress: </h3>
+        <address class="text-center">
+            KP House <br>
+            Lorem ipsum dolor sit amet.<br>
+            Kerala
+        </address>
+        <hr>
+        <h3>Hobbies</h3>
+        <ul>
+            {% for a in Hobbies %}
+            <li>{{a}}</li>
+            {%endfor%}
+        </ul>
+
+    </div>
+    <div class="col-8 p-3 mt-0">
+        <div class="sec1">
+            <div class="name"><h3>MICHEAL SCOTT <img src="{% static 'img/emoji.jpeg'%}"alt="#" class="emo"></h3>
+                <h6>Python Developer</h6>
+                <h6>{{DOB}}</h6>
+            </div>
+            <div class="email float-end"><a href="#">michealscott@gmail.com</a><h6>+91-9712546890</h6></div>
+        </div>
+    <hr>
+
+<div class="skill">
+    <h6>Skills</h6>
+    {% for a in skills %}
+    <li>{{a}}</li>
+    {%endfor%}
+</div>    
+<hr>
+<div class="education">
+    <h6>Education</h6>
+    {% for e,u in education.items %}
+    <li>{{e}}:{{u}}</li>
+    {%endfor%}
+</div>
+<hr>
+<div class="experience">
+    <h5>Experience</h5>
+    <h6>Regional Manager</h6>
+    <ul>
+        <li>Ensure smooth daily operations across all branches or outlets in the region.</li>
+        <li>Track sales, profits, and key performance indicators (KPIs) for each branch.</li>
+        <li>Hire, train, and motivate branch managers and staff under their region</li>
+        <li>Manage regional budgets, minimize costs, and maximize revenue.</li>
+        <li>Maintain service quality and handle escalated customer issues.</li>
+        <li>Ensure all branches follow company policies, safety rules, and local regulations.</li>
+    </ul>
+</div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
